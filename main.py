@@ -32,3 +32,16 @@ def get_authors():
         if book["author"] not in authors:
             authors.append(book["author"])
     return authors
+
+@app.get("/books/{book_id}")
+def get_book(book_id: int):
+    for book in books:
+        if book["id"] == book_id:
+            return book
+    return {"error": "book not found"}
+
+@app.get("/authors/{author_name}")
+def get_authors(author_name: str):
+    matches = [book for book in books if author_name.lower() == book["author"].lower()]
+    return matches
+
