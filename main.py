@@ -12,6 +12,8 @@ books=[
     {"id":7, "title":"astrophysics for people in a hurry", "author":"Neil deGrasse Tyson"}
 ]
 
+authors=[]
+
 @app.get("/")
 def read_root():
     return {"message": "Hello World"}
@@ -20,3 +22,13 @@ def read_root():
 def health_check():
     return {"status": "ok"}
 
+@app.get("/books")
+def get_books():
+    return books
+
+@app.get("/authors")
+def get_authors():
+    for book in books:
+        if book["author"] not in authors:
+            authors.append(book["author"])
+    return authors
