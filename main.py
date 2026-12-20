@@ -23,8 +23,11 @@ def health_check():
     return {"status": "ok"}
 
 @app.get("/books")
-def get_books():
-    return books
+def get_books(author: str | None = None, limit: int = 10):  # using Query String
+    results = books
+    if author:
+        results = [b for b in books if b["author"] == author]
+    return results[:limit]
 
 @app.get("/authors")
 def get_authors():
